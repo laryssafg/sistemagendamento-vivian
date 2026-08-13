@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        getUserData().role == 'admin' &&
+        getUserData().active == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAdmin() || isOwner(userId);
+      allow write: if isAdmin();
+    }
+
+    // Clients collection
+    match /clients/{clientId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // Procedures collection
+    match /procedures/{procedureId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Business Hours collection
+    match /business_hours/{weekday} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Blocked Dates collection
+    match /blocked_dates/{blockedDateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Appointments collection
+    match /appointments/{appointmentId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+  }
+}
+

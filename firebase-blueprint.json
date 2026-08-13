@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "Admin and employee user accounts",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role", "active"]
+    },
+    "clients": {
+      "title": "Clients",
+      "description": "Registered clients with CPF as unique key or search field",
+      "type": "object",
+      "properties": {
+        "cpf": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "birthDate": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["cpf", "fullName", "phone", "whatsapp", "email"]
+    },
+    "procedures": {
+      "title": "Procedures",
+      "description": "Manicure and pedicure services offered",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "price": { "type": "number" },
+        "active": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "durationMinutes", "price", "active"]
+    },
+    "business_hours": {
+      "title": "Business Hours",
+      "description": "Opening hours per weekday (0 = Sunday, 6 = Saturday)",
+      "type": "object",
+      "properties": {
+        "weekday": { "type": "number" },
+        "active": { "type": "boolean" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" }
+      },
+      "required": ["weekday", "active", "startTime", "endTime"]
+    },
+    "blocked_dates": {
+      "title": "Blocked Dates",
+      "description": "Holidays or off days",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["date", "reason"]
+    },
+    "appointments": {
+      "title": "Appointments",
+      "description": "Booked appointments",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "procedureId": { "type": "string" },
+        "appointmentDate": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "totalPrice": { "type": "number" },
+        "depositPercentage": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "paymentId": { "type": "string" },
+        "paymentPreferenceId": { "type": "string" },
+        "paidAt": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["clientId", "procedureId", "appointmentDate", "startTime", "endTime", "totalPrice", "status", "paymentStatus"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "Admin user profiles and access roles"
+    },
+    "/clients/{clientId}": {
+      "schema": "clients",
+      "description": "Registered studio clients"
+    },
+    "/procedures/{procedureId}": {
+      "schema": "procedures",
+      "description": "Manicure/pedicure services catalogue"
+    },
+    "/business_hours/{weekday}": {
+      "schema": "business_hours",
+      "description": "Weekly opening and closing hours"
+    },
+    "/blocked_dates/{blockedDateId}": {
+      "schema": "blocked_dates",
+      "description": "Holidays and blocked dates"
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "appointments",
+      "description": "Booked appointment records"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #FAF7F6;
+    background-image: 
+      radial-gradient(at 0% 0%, #FDECEC 0px, transparent 50%),
+      radial-gradient(at 100% 0%, #F5E6E0 0px, transparent 50%),
+      radial-gradient(at 50% 100%, #F8ECE7 0px, transparent 50%);
+    background-attachment: fixed;
+    color: #5D4037;
+    min-height: 100vh;
+  }
+}
+
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.glass-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(139, 94, 94, 0.12);
+}
+
+.glass-input {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: #5D4037;
+}
+
+.glass-input:focus {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: #E8C1C1;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(232, 193, 193, 0.35);
+}
+
+.glass-modal {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Custom scrollbar matching frosted glass palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(250, 247, 246, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(166, 138, 138, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 94, 94, 0.5);
+}
